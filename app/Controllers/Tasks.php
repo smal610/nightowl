@@ -30,7 +30,7 @@ class Tasks extends BaseController
         $rules = [
             'title'          => 'required|min_length[3]',
             'assignee_email' => 'required|valid_email',
-            'attachment'     => 'uploaded[attachment]|max_size[attachment,2048]|ext_in[attachment,png,jpg,jpeg,pdf]',
+            'attachment'     => 'uploaded[attachment]|max_size[attachment,2048]',
         ];
 
         if (!$this->validate($rules)) {
@@ -55,6 +55,7 @@ class Tasks extends BaseController
 
         $taskModel->save($taskData);
 
+        // Call the system email framework directly with our updated configuration rules
         $email = \Config\Services::email();
         $email->setTo($taskData['assignee_email']);
         $email->setSubject('New Assignment Directive: ' . $taskData['title']);

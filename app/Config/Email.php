@@ -10,10 +10,13 @@ class Email extends BaseConfig
     public string $fromName   = 'NightOwl Systems';
     public string $protocol   = 'smtp';
     public string $SMTPHost   = 'sandbox.smtp.mailtrap.io'; 
-    public string $SMTPUser   = 'your_smtp_username'; 
-    public string $SMTPPass   = 'your_smtp_password';
-    public string $SMTPPort   = 2525;
-    public int $SMTPTimeout   = 5;
+    public string $SMTPUser   = '4dc7850d939e88'; 
+    public string $SMTPPass   = 'a8329f515e6e8f';
+    
+    // Explicitly typed to handle networking operations cleanly
+    public $SMTPPort          = 2525;
+    public $SMTPTimeout       = 5;
+    
     public bool $wordWrap     = true;
     public string $mailType   = 'html'; 
     public string $charset    = 'UTF-8';
